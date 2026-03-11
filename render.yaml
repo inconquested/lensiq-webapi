@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: lensiq-webapi
+    description: Web API for LensIQ application
+    env : node
+    build_command: npm install
+    start_command: bun run lensiq-webapi.ts
+    envVars:
+      - key: GEMINI_API_KEY
+      - key: GEMINI_MODEL
+      - key: CACHE_TTL_MS
+      - key: MAX_RETRIES
+      - key: RETRY_DELAY_MS
+        scope: build
+    port: 8080
+    protocol: http
